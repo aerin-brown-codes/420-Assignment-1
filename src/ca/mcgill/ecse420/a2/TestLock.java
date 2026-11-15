@@ -38,6 +38,7 @@ public class TestLock {
     /**
      * Code to test a lock that works for n-thread mutual exclusion
      * @param lock The lock that's tested.
+     * @param n Number of threads
      */
     public static void testLock(Lock lock, int n) {
         ThreadId.clearThread();
