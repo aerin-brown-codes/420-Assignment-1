@@ -1,5 +1,8 @@
 package ca.mcgill.ecse420.a3.Q3;
 
-public class Queue {
-    
+
+public interface Queue<T> {
+    public void enq(T x);
+    public T deq();
+
 }
