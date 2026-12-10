@@ -29,11 +29,11 @@ public class MatrixMultiplicationHelpers {
     }
 
     public static int[] generateRandomVector(int vectorSize){
-        int[] V = new int[vectorSize];
+        int[] vector = new int[vectorSize];
         for (int i=0; i < vectorSize ; i++){
-            V[i] = (int) (Math.random() * 10);
+            vector[i] = (int) (Math.random() * 10);
         }
-        return V;
+        return vector;
     }
 
     /**
@@ -52,9 +52,9 @@ public class MatrixMultiplicationHelpers {
     /**
      *
      */
-    public static void printVector(int[] V){
-        for (int i = 0; i < V.length; i++) {
-            System.out.print(V[i] + "\t"); 
+    public static void printVector(int[] vector){
+        for (int i = 0; i < vector.length; i++) {
+            System.out.print(vector[i] + "\t"); 
         }
         System.out.println(); 
         
@@ -72,31 +72,42 @@ public class MatrixMultiplicationHelpers {
         return identity;
     }
 
-    /**
-     * Compare two matrices of the same size
-     * @param matrixA is the first matrix 
-     * @param matrixB is the second matrix
-     * @return true if both matrices are identical
-     */
-    public static boolean compareMatrices(int[][] matrixA, int[][] matrixB) {
-        
-        if (matrixA.length != matrixB.length) {
-            System.out.println("Matrices are not the same size");
+    public static boolean compareVectors(int[] vectorA, int[] vectorB){
+        if (vectorA.length != vectorB.length) {
+            System.out.println("Vectors are not the same size");
             return false;
-        } else if (matrixA[0].length != matrixB[0].length) {
-            System.out.println("Matrices are not the same size");
-            return false;
-        } 
-        int n = matrixA.length;
-
-        for (int i = 0; i < n; i++) {
-            for (int j=0; j < n; j++) {
-                if (matrixA[i][j] != matrixB[i][j]) {
-                    return false;
-                }
-            }
         }
 
+        int n = vectorA.length;
+
+        for (int i=0; i<n; i++){
+            if (vectorA[i] != vectorB[i]){
+                return false;
+            }
+        }
+        
+        return true;
+    }
+
+    // IxV = V 
+    public static boolean verify(int[] vector, boolean isSequential) {
+        int n = vector.length;
+        int[][] I = generateIdentityMatrix(n);
+        int[] check = new int[n];
+        
+        if (isSequential) {
+            System.out.println("Verify vector size (sequential):");
+
+            check = SequentialMultiplication.multiply(I, vector);
+            compareVectors(check, vector);
+
+        } else {
+            System.out.println("Verify vector size (parallel):");
+            
+            check = ParallelMultiplication.multiply(I, vector);
+            compareVectors(check, vector);
+
+        }
         return true;
     }
 

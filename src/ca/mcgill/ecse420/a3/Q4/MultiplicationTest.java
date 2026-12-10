@@ -1,8 +1,7 @@
 package ca.mcgill.ecse420.a3.Q4;
 
-import static ca.mcgill.ecse420.a3.Q4.MatrixMultiplicationHelpers.generateRandomMatrix;
+import static ca.mcgill.ecse420.a3.Q4.MatrixMultiplicationHelpers.generateIdentityMatrix;
 import static ca.mcgill.ecse420.a3.Q4.MatrixMultiplicationHelpers.generateRandomVector;
-import static ca.mcgill.ecse420.a3.Q4.SequentialMultiplication.multiply;
 
 public class MultiplicationTest {
     private static final int MATRIX_SIZE = 2;
@@ -11,10 +10,12 @@ public class MultiplicationTest {
 
     public static void main(String[] args){
         testSequential();
+        //testParallel();
+ 
     }
 
     public static void setUp(){
-        M = generateRandomMatrix(MATRIX_SIZE, MATRIX_SIZE);
+        M = generateIdentityMatrix(MATRIX_SIZE);
         V = generateRandomVector(MATRIX_SIZE);
     }
 
@@ -22,19 +23,27 @@ public class MultiplicationTest {
         setUp();
         System.out.println("MxV (sequential):");
 
-        System.out.println("matrix M:");
-        MatrixMultiplicationHelpers.printMatrix(M);
-        
-        System.out.println("vector V:");
-        MatrixMultiplicationHelpers.printVector(V);
-
         long startSeq = System.nanoTime();
-        int[] matrixSeq = multiply(M, V);
+        int[] matrixSeq = SequentialMultiplication.multiply(M, V);
         long endSeq = System.nanoTime();
 
         long sequentialTime = endSeq - startSeq;
         System.out.println("Sequential: " + sequentialTime / 1000000.0 + " ms");
 
-        MatrixMultiplicationHelpers.printVector(matrixSeq);
+        System.out.println(MatrixMultiplicationHelpers.verify(matrixSeq, true));
+    }
+
+    public static void testParallel(){
+        setUp();
+        System.out.println("MxV (parallel):");
+
+        long startSeq = System.nanoTime();
+        int[] matrixSeq = ParallelMultiplication.multiply(M, V);
+        long endSeq = System.nanoTime();
+
+        long sequentialTime = endSeq - startSeq;
+        System.out.println("Sequential: " + sequentialTime / 1000000.0 + " ms");
+
+        System.out.println(MatrixMultiplicationHelpers.verify(matrixSeq, false));
     }
 }
