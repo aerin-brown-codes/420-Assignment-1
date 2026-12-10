@@ -1,27 +1,46 @@
 package ca.mcgill.ecse420.a3.Q4;
 
 public class MatrixMultiplicationHelpers {
+    public static int dotProduct(int[] A, int[] B){
+        int numRows = A.length;
+        int sum=0;
+
+        for (int row=0; row < numRows; row++){
+            sum += A[row] * B[row];
+        }
+
+        return sum;
+    }
+    
     /**
      * Populates a matrix of given size with randomly generated integers between 0-10.
      * @param numRows number of rows
      * @param numCols number of cols
      * @return matrix
      */
-    public static double[][] generateRandomMatrix (int numRows, int numCols) {
-        double matrix[][] = new double[numRows][numCols];
+    public static int[][] generateRandomMatrix (int numRows, int numCols) {
+        int matrix[][] = new int[numRows][numCols];
         for (int row = 0 ; row < numRows ; row++ ) {
             for (int col = 0 ; col < numCols ; col++ ) {
-                matrix[row][col] = (double) ((int) (Math.random() * 10.0));
+                matrix[row][col] =  (int) (Math.random() * 10);
             }
         }
         return matrix;
+    }
+
+    public static int[] generateRandomVector(int vectorSize){
+        int[] V = new int[vectorSize];
+        for (int i=0; i < vectorSize ; i++){
+            V[i] = (int) (Math.random() * 10);
+        }
+        return V;
     }
 
     /**
      * Print elements of a matrix
      * @param matrix the matrix
      */
-    public static void printMatrix(double[][] matrix) {
+    public static void printMatrix(int[][] matrix) {
         for (int i = 0; i < matrix.length; i++) {
             for (int j = 0; j < matrix[i].length; j++) {
                 System.out.print(matrix[i][j] + "\t"); 
@@ -31,13 +50,24 @@ public class MatrixMultiplicationHelpers {
     }
 
     /**
+     *
+     */
+    public static void printVector(int[] V){
+        for (int i = 0; i < V.length; i++) {
+            System.out.print(V[i] + "\t"); 
+        }
+        System.out.println(); 
+        
+    }
+
+    /**
      * Generate identity matrix, of same size as the given matrix
      * @return identity matrix of the same size
      */
-    public static double[][] generateIdentityMatrix(int matrix_size) {
-        double[][] identity = new double[matrix_size][matrix_size];
+    public static int[][] generateIdentityMatrix(int matrix_size) {
+        int[][] identity = new int[matrix_size][matrix_size];
         for (int i = 0; i < matrix_size; i++) {
-            identity[i][i] = 1.0;
+            identity[i][i] = 1;
         }
         return identity;
     }
@@ -48,7 +78,7 @@ public class MatrixMultiplicationHelpers {
      * @param matrixB is the second matrix
      * @return true if both matrices are identical
      */
-    public static boolean compareMatrices(double[][] matrixA, double[][] matrixB) {
+    public static boolean compareMatrices(int[][] matrixA, int[][] matrixB) {
         
         if (matrixA.length != matrixB.length) {
             System.out.println("Matrices are not the same size");
@@ -67,32 +97,6 @@ public class MatrixMultiplicationHelpers {
             }
         }
 
-        return true;
-    }
-
-    /**
-     * Verify that a given matrix is the correct size, since A x I = A, 
-     * @param matrix the matrix to verify the size of
-     * @param isSequential is true if the matrix multiplication method was sequential, else it is parallel
-     */
-    public static boolean verify(double[][] matrix, boolean isSequential) {
-        int n = matrix.length;
-        double[][] I = generateIdentityMatrix(n);
-        double[][] check = new double[n][n];
-        
-        if (isSequential) {
-            System.out.println("Verify matrix size (sequential):");
-
-            check = MatrixMultiplication.sequentialMultiplyMatrix(matrix, I);
-            compareMatrices(check, matrix);
-
-        } else {
-            System.out.println("Verify matrix size (parallel):");
-            
-            check = MatrixMultiplication.parallelMultiplyMatrix(matrix, I);
-            compareMatrices(check, matrix);
-
-        }
         return true;
     }
 
