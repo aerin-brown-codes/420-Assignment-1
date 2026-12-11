@@ -7,12 +7,14 @@ public class FineGrainedSet<T> {
     private Node head;
 
     public FineGrainedSet() {
+        // set up head
         this.head = new Node<T>(null, Integer.MIN_VALUE);
         Node<T> tail = new Node<T>(null, Integer.MAX_VALUE);
         this.head.next = tail;
     }
 
     public boolean add(T value) {
+        // from textbook and class
         int key = value.hashCode();
         this.head.lock.lock();
         Node<T> predecessor = head;
@@ -43,6 +45,7 @@ public class FineGrainedSet<T> {
     }
 
     public boolean remove(T value) {
+        // from textbook and class
         Node<T> predecessor = this.head;
         predecessor.lock.lock();
         int key = value.hashCode();
@@ -70,7 +73,8 @@ public class FineGrainedSet<T> {
     }
 
     public boolean contains(T value) {
-        int key = value.hashCode();
+        int key = value.hashCode(); // search key
+        // Hand over hand locking
         Node<T> predecessor = this.head;
         predecessor.lock.lock();
         try {
@@ -83,7 +87,8 @@ public class FineGrainedSet<T> {
                     current = current.next;
                     current.lock.lock();
                 }
-                return current.key == key;
+                return current.key == key; // true if we found the key
+                //false if current key > key and thus the item isn't present
             } finally {
                 current.lock.unlock();
             }
