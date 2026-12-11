@@ -83,10 +83,7 @@ public class FineGrainedSet<T> {
                     current = current.next;
                     current.lock.lock();
                 }
-                if (current.key == key) {
-                    return true;
-                }
-                return false;
+                return current.key == key;
             } finally {
                 current.lock.unlock();
             }
