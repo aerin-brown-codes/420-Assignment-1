@@ -4,7 +4,7 @@ import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class FineGrainedSet<T> {
-    private Node head;
+    private Node<T> head;
 
     public FineGrainedSet() {
         // set up head
@@ -31,7 +31,7 @@ public class FineGrainedSet<T> {
                 if (current.key == key) {
                     return false;
                 }
-                Node<T> newNode = new Node(value, key);
+                Node<T> newNode = new Node<T>(value, key);
                 newNode.next = current;
                 predecessor.next = newNode;
                 return true;
@@ -101,7 +101,7 @@ public class FineGrainedSet<T> {
         private T value;
         private int key;
         private Lock lock;
-        private Node<T> next = null;
+        public Node<T> next = null;
 
         public Node(T value, int key) {
             this.value = value;
