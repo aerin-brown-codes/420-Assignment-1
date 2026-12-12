@@ -1,6 +1,8 @@
 package ca.mcgill.ecse420.a3.Q4;
 
+
 public class MatrixMultiplicationHelpers {
+    
     public static int dotProduct(int[] A, int[] B){
         int numRows = A.length;
         int sum=0;

@@ -1,5 +1,6 @@
 package ca.mcgill.ecse420.a3.Q4;
 
+import static ca.mcgill.ecse420.a3.Q4.MatrixMultiplicationHelpers.generateIdentityMatrix;
 import static ca.mcgill.ecse420.a3.Q4.MatrixMultiplicationHelpers.generateRandomMatrix;
 import static ca.mcgill.ecse420.a3.Q4.MatrixMultiplicationHelpers.generateRandomVector;
 
@@ -7,7 +8,11 @@ public class SequentialMultiplication {
     private static final int MATRIX_SIZE = 2;
     
     public static void main(String[] args){
-        testSequential();
+        //int[][] M = generateIdentityMatrix(MATRIX_SIZE);
+        int[][] M = generateRandomMatrix(MATRIX_SIZE, MATRIX_SIZE);
+        int[] V = generateRandomVector(MATRIX_SIZE);
+        
+        testSequential(M, V);
     }
 
     public static int[] multiply(int[][] matrix, int[] vector){
@@ -25,9 +30,8 @@ public class SequentialMultiplication {
         return result;
     }
 
-    public static void testSequential(){
-        int[][] M = generateRandomMatrix(MATRIX_SIZE, MATRIX_SIZE);
-        int[] V = generateRandomVector(MATRIX_SIZE);
+    
+    public static void testSequential(int[][] M, int[] V){
         System.out.println("MxV (sequential):");
 
         System.out.println("matrix M:");
