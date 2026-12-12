@@ -12,7 +12,7 @@ public class FineGrainedSetTest {
         set = new FineGrainedSet<Integer>();
         for (int i = 0; i < 11; i++) { // add all numbers 0-10 except 5
             if (i != 5) {
-                set.add(5);
+                set.add(i);
             }
         }
         Random randomizer = new Random();
@@ -33,6 +33,8 @@ public class FineGrainedSetTest {
             System.out.println("Passed basic 'is not present' test");
         }
 
+        System.out.println();
+
         // Check order manually to see if done properly
         for (int i = 0; i < 20; i++) { // Repeat for various interleavings
             // Add 5 & check contains
@@ -44,6 +46,11 @@ public class FineGrainedSetTest {
                 executor.execute(container);
                 executor.execute(adder);
             }
+            try { // to space out results properly
+                Thread.sleep(100);
+            } catch (Exception e) {
+            }
+            System.out.println();
             
             // Remove 5 & check contains
             // Randomize order in executor (for a little extra scheduler noise) & run both
@@ -54,6 +61,11 @@ public class FineGrainedSetTest {
                 executor.execute(container);
                 executor.execute(remover);
             }
+            try { // to space out results properly
+                Thread.sleep(100);
+            } catch (Exception e) {
+            }
+            System.out.println();
         }
     }
 
